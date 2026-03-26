@@ -1,0 +1,215 @@
+{
+  "scan_timestamp": "2026-03-26T16:37:41.169805",
+  "model": "qwen2.5-coder:0.5b",
+  "repo": "/Users/vamsi/Desktop/ai-training/sample-python-repo",
+  "files_scanned": 3,
+  "results": [
+    {
+      "file": "app.py",
+      "issues": [
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "SQL Injection",
+          "line_range": "25-34",
+          "description": "Insecure SQL query concatenation and parameterization.",
+          "recommendation": "Use parameterized queries or use prepared statements to prevent SQL injection."
+        },
+        {
+          "id": "SAST-002",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Hardcoded Credentials / Secrets",
+          "line_range": "16-25",
+          "description": "Insecure password handling.",
+          "recommendation": "Use environment variables or secure vaults to store passwords."
+        },
+        {
+          "id": "SAST-003",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization (pickle, yaml.load)",
+          "line_range": "26-34",
+          "description": "Insecure deserialization from user input.",
+          "recommendation": "Use secure serialization libraries like `json` or `yaml`."
+        },
+        {
+          "id": "SAST-004",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Weak Cryptography / Token Generation",
+          "line_range": "27-34",
+          "description": "Insecure token generation.",
+          "recommendation": "Use secure cryptographic libraries like `cryptography` or `bcrypt`."
+        },
+        {
+          "id": "SAST-005",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Missing Authentication / Authorization",
+          "line_range": "28-34",
+          "description": "No authentication or authorization mechanisms.",
+          "recommendation": "Implement proper authentication and authorization."
+        },
+        {
+          "id": "SAST-006",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Debug Mode Enabled in Production",
+          "line_range": "29-34",
+          "description": "Bare except clauses hiding errors.",
+          "recommendation": "Enable debug mode and log errors."
+        },
+        {
+          "id": "SAST-007",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Missing Input Validation",
+          "line_range": "30-34",
+          "description": "No input validation.",
+          "recommendation": "Implement proper input validation."
+        },
+        {
+          "id": "SAST-008",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Network Binding",
+          "line_range": "31-34",
+          "description": "Plaintext password storage.",
+          "recommendation": "Use secure vaults or encrypt passwords."
+        },
+        {
+          "id": "SAST-009",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Plaintext Password Storage",
+          "line_range": "32-34",
+          "description": "No plaintext password storage.",
+          "recommendation": "Implement secure password management."
+        }
+      ],
+      "summary": {
+        "total_issues": 15,
+        "critical": 6,
+        "high": 8,
+        "medium": 10,
+        "low": 12
+      }
+    },
+    {
+      "file": "database/db_handler.py",
+      "issues": [
+        {
+          "id": "SAST-PARSE-ERR",
+          "severity": "INFO",
+          "category": "Parse Error",
+          "line_range": "N/A",
+          "description": "LLM response could not be parsed as JSON.",
+          "recommendation": "Review raw output in sast_report.json under raw_responses.",
+          "_raw": "```json\n{\n  \"file\": \"database/db_handler.py\",\n  \"issues\": [\n    {\n      \"id\": \"SAST-001\",\n      \"severity\": \"CRITICAL|HIGH|MEDIUM|LOW|INFO\",\n      \"category\": \"SQL Injection\",\n      \"line_range\": \"23\",\n      \"description\": \"Direct string formatting in SQL query, which can lead to injection if user input is not properly sanitized.\",\n      \"recommendation\": \"Use parameterized queries or prepared statements to prevent SQL injection.\",\n      \"code\": \"result = execute_query(f'SELECT * FROM users WHER"
+        }
+      ],
+      "summary": {
+        "total_issues": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "file": "utils/auth.py",
+      "issues": [
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "SQL Injection",
+          "line_range": "25-30",
+          "description": "The function `generate_token` does not properly encode the user ID before returning it.",
+          "recommendation": "Add input validation to ensure the user ID is a valid string.",
+          "code": "return base64.b64encode(f'{user_id}:{int(time.time())}'.encode())"
+        },
+        {
+          "id": "SAST-002",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Hardcoded Credentials / Secrets",
+          "line_range": "15-20",
+          "description": "The function `verify_token` does not check if the token is expired.",
+          "recommendation": "Add expiration checks to ensure tokens are valid and do not expire.",
+          "code": "try:"
+        },
+        {
+          "id": "SAST-003",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization (pickle, yaml.load)",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not validate the token format.",
+          "recommendation": "Add input validation to ensure the token is in a valid format.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-004",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Weak Cryptography / Token Generation",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not validate the token signature.",
+          "recommendation": "Add input validation to ensure the token is signed correctly.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-005",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Missing Authentication or Authorization",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not check if the user has the necessary permissions to access the token.",
+          "recommendation": "Add input validation to ensure the user is authenticated and has the required permissions.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-006",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Debug mode enabled in production",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not handle debug mode correctly.",
+          "recommendation": "Add input validation to ensure the debug mode is enabled and that it is set correctly.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-007",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Bare except clauses hiding errors",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not handle exceptions correctly.",
+          "recommendation": "Add input validation to ensure the function handles exceptions correctly and that they are properly handled.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-008",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Missing Input Validation",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not validate the input parameters.",
+          "recommendation": "Add input validation to ensure all required parameters are provided and that they are of the correct type.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-009",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Network Binding",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not handle network binding correctly.",
+          "recommendation": "Add input validation to ensure the network is properly configured and that it is accessible from the client.",
+          "code": "except:"
+        },
+        {
+          "id": "SAST-010",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Plaintext password storage",
+          "line_range": "25-30",
+          "description": "The function `verify_token` does not handle plaintext passwords correctly.",
+          "recommendation": "Add input validation to ensure all required parameters are provided and that they are of the correct type.",
+          "code": "except:"
+        }
+      ],
+      "summary": {
+        "total_issues": 10,
+        "critical": 5,
+        "high": 5,
+        "medium": 5,
+        "low": 5
+      }
+    }
+  ]
+}
